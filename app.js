@@ -1,5 +1,12 @@
-// API Configuration
-const API_BASE_URL = 'http://localhost:8080/api';
+// API Configuration - uses environment or defaults to current origin
+const API_BASE_URL = (() => {
+    const envApiUrl = localStorage.getItem('API_URL');
+    if (envApiUrl) return envApiUrl;
+    const urlParams = new URLSearchParams(window.location.search);
+    const queryApiUrl = urlParams.get('api');
+    if (queryApiUrl) return queryApiUrl;
+    return window.location.origin + '/api';
+})();
 
 // Global state
 let currentUserId = null;
